@@ -176,6 +176,8 @@ X Y Z Classification PCA_ID Tree_ID
 ✓ NO grid patterns on trunk/branches
 ✓ Smooth wood-leaf transitions
 
+<img width="376" height="786" alt="image" src="https://github.com/user-attachments/assets/3532b4be-3cb0-4ade-a0d4-a43143aaa345" />
+
 ### Quantitative Checks
 
 **Expected ranges for deciduous trees:**
@@ -263,3 +265,4 @@ https://github.com/JoshuaB-L/TLSeparation/issues
 **Status**: Production-ready ✓
 **Last Updated**: 2025-10-23
 **Version**: 2.2
+
