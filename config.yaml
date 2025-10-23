@@ -1,0 +1,112 @@
+# TLSeparation Configuration File
+# This file contains all configurable parameters for the wood-leaf separation algorithm
+
+# Input/Output Configuration
+io:
+  # Input: can be a single .las file or a directory containing multiple .las files
+  input_path: "input/"
+
+  # Output directory for .asc files
+  output_dir: "output/"
+
+  # File pattern for directory processing (glob pattern)
+  file_pattern: "*.las"
+
+  # LAS file processing chunk size (number of points per chunk)
+  # Reduce if running out of memory, increase for faster processing
+  chunk_size: 1000000
+
+# Voxelization Parameters
+voxelization:
+  # Multiplier for calculating voxel size from average nearest neighbor distance
+  # voxel_size = avg_nn_dist * voxel_size_multiplier
+  voxel_size_multiplier: 1.5
+
+  # Sample size for calculating average nearest neighbor distance
+  # Use smaller values for very large point clouds to speed up calculation
+  sample_size: 1000000
+
+# Trunk Detection Parameters
+trunk_detection:
+  # Base height as fraction of total tree height (0.0 to 1.0)
+  # Points below this height are automatically classified as trunk base
+  base_height: 0.2
+
+  # Number of retrace steps in path detection for trunk identification
+  k_retrace: 20
+
+  # Number of nearest neighbors for trunk path detection
+  knn: 50
+
+  # Multiplier for neighbors threshold (relative to voxel_size)
+  # nbrs_threshold = voxel_size * nbrs_threshold_multiplier
+  nbrs_threshold_multiplier: 3.0
+
+# Classification Parameters
+classification:
+  # List of k-nearest neighbor values for multi-scale classification
+  # Adjust based on point cloud density
+  knn_list: [60, 80, 120, 170, 230]
+
+  # Number of Gaussian Mixture Model classes
+  gmm_nclasses: 4
+
+  # Classification probability threshold (0.0 to 1.0)
+  # Higher values = more confident classifications, but may miss some points
+  class_prob_threshold: 0.95
+
+# Filtering Parameters
+filtering:
+  # Enable continuity filter (fills gaps in wood classification)
+  enable_continuity_filter: true
+
+  # Continuity filter radius (if null, calculated as nndist * 0.66)
+  # Set to a fixed value to override automatic calculation
+  continuity_filter_radius: null
+
+  # Multiplier for continuity filter radius (relative to voxel_size)
+  # Used when continuity_filter_radius is null
+  # cf_rad = voxel_size * cf_radius_multiplier
+  cf_radius_multiplier: 3.0
+
+  # Graph construction parameters for continuity filter
+  graph:
+    kpairs: 3
+    knn: 100
+    nbrs_threshold_step: 0.02
+
+# Quality Control Parameters
+quality_control:
+  # Enable sanity check for continuity filter
+  # Reverts to pre-filter state if filter destroys classification
+  enable_sanity_check: true
+
+  # Maximum acceptable reduction in wood points (0.0 to 1.0)
+  # If wood points reduced by more than this fraction, revert filter
+  max_wood_reduction: 0.9
+
+  # Minimum acceptable wood points after filtering
+  min_wood_points: 100
+
+# Logging Configuration
+logging:
+  # Logging level: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  level: "INFO"
+
+  # Log format
+  format: "%(asctime)s - %(levelname)s - %(message)s"
+
+  # Enable verbose output from internal algorithms
+  verbose: true
+
+# Processing Options
+processing:
+  # Number of parallel processes for directory processing
+  # Set to 1 for sequential processing, or -1 to use all CPU cores
+  num_workers: 1
+
+  # Skip files that already have output (based on filename matching)
+  skip_existing: false
+
+  # Continue processing remaining files if one file fails
+  continue_on_error: true
